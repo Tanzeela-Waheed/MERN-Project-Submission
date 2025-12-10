@@ -1,0 +1,136 @@
+// Menu data
+const menu = [
+  {
+    category: "Starters",
+    items: [
+      { name: "Tomato Basil Soup", price: "$8", img: starter1, desc: "Fresh tomatoes with a hint of basil and cream." },
+      { name: "Caesar Salad", price: "$10", img: starter2, desc: "Crispy romaine lettuce with parmesan and croutons." },
+      { name: "Bruschetta", price: "$9", img: starter3, desc: "Grilled bread with tomato, garlic and basil." },
+    ],
+  },
+  {
+    category: "Main Course",
+    items: [
+      { name: "Grilled Ribeye Steak", price: "$25", img: main1, desc: "Juicy steak grilled to perfection with herbs." },
+      { name: "Fettuccine Alfredo", price: "$18", img: main2, desc: "Creamy pasta with parmesan and butter sauce." },
+      { name: "Seared Salmon", price: "$22", img: main3, desc: "Fresh salmon seared with garlic butter and herbs." },
+    ],
+  },
+  {
+    category: "Desserts",
+    items: [
+      { name: "Chocolate Lava Cake", price: "$9", img: dessert1, desc: "Warm chocolate cake with molten center." },
+      { name: "Tiramisu", price: "$8", img: dessert2, desc: "Classic Italian dessert with mascarpone." },
+      { name: "Panna Cotta", price: "$7", img: dessert3, desc: "Creamy vanilla dessert with berry coulis." },
+    ],
+  },
+  {
+    category: "Beverages / Coffee",
+    items: [
+      { name: "Red Wine - Bordeaux", price: "$15", img: drink1, desc: "Full-bodied red wine with rich aroma." },
+      { name: "Mojito Cocktail", price: "$12", img: drink2, desc: "Refreshing mint and lime cocktail." },
+      { name: "Champagne", price: "$20", img: drink3, desc: "Premium sparkling champagne to celebrate." },
+    ],
+  },
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import React, { useState, useEffect } from "react";
+import bns from '../img/bns-image.jpg';
+import customerReview from '../img/customer-review.jpg';
+import chefSpecial from '../img/chef-special.jpeg';
+import gallery from '../img/gallery.jpeg';
+import Findus from "./Findus";
+
+const Welcome = () => {
+  const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    // Component mount hone ke baad immediately
+    const timer = setTimeout(() => {
+      setShowContent(true);
+    }, 16);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen bg-transparent">
+      {/* Hero Background */}
+      <div
+        className="relative h-screen bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${bns})` }}
+      >
+        <div className="absolute top-0 left-0 w-full h-full bg-black/60"></div>
+        
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white px-6">
+          <h1 className={`text-5xl md:text-7xl font-serif mb-6 tracking-tight transition-all duration-700 ${
+            showContent ? 'animate-fadeInUp' : 'opacity-0 translate-y-4'
+          }`}>
+            Where <span className="text-[#D4B07A] italic">Taste</span> Meets <span className="text-[#D4B07A] italic">Elegance</span>
+          </h1>
+          
+          <p className={`text-lg md:text-2xl max-w-2xl mb-8 font-light leading-relaxed transition-all duration-700 delay-150 ${
+            showContent ? 'animate-fadeInUp' : 'opacity-0 translate-y-4'
+          }`}>
+            Experience world-class dining in a luxurious atmosphere. A journey
+            of flavors crafted by our master chefs.
+          </p>
+          
+          <button className={`px-8 py-4 bg-[#D4B07A] text-black font-semibold rounded-lg shadow-lg hover:bg-[#c89d65] transition-all duration-700 delay-300 ${
+            showContent ? 'animate-fadeInUp' : 'opacity-0 translate-y-4'
+          }`}>
+            Book a Table
+          </button>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-fadeInUp {
+          animation: fadeInUp 0.9s ease-out forwards;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default Welcome;
